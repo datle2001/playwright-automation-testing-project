@@ -8,7 +8,7 @@ on:
 jobs:
   test:
     timeout-minutes: 60
-    runs-on: ubuntu-latest
+    runs-on: ubuntu:24.04
     steps:
     - uses: actions/checkout@v4
     - uses: actions/setup-node@v4
@@ -17,7 +17,7 @@ jobs:
     - name: Install dependencies
       run: npm ci
     - name: Install Playwright Browsers
-      run: npx playwright install --with-deps
+      run: npm install -D @playwright/test@1.59.0
     - name: Run Playwright tests
       run: npx playwright test
     - uses: actions/upload-artifact@v4
