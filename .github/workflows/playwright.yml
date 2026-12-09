@@ -23,10 +23,6 @@ jobs:
     - name: Run Playwright tests
       run: npx playwright test
 
-    - name: Setup Pages
-      if: always()
-      uses: actions/configure-pages@v5
-
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
       with:
@@ -34,9 +30,13 @@ jobs:
         path: playwright-report/
         retention-days: 30
 
-    - name: Deploy to GitHub Pages
-      permissions:
+  deploy:
+    needs: test
+    runs-on: ubuntu-24.04
+    permissions:
         id-token: write
+    steps:
+    - name: Deploy to GitHub Pages
       id: deployment
       if: always()
       uses: actions/deploy-pages@v4
